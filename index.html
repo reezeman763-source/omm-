@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Instagram Account</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+.success {
+  margin-top: 20px;
+  background: #16a34a;
+  padding: 10px;
+  border-radius: 8px;
+  display: none;
+}
+
+.copy-box {
+  background: #0f172a;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Report Instagram Account</h1>
+
+  <div class="card">
+    <input id="username" placeholder="Instagram Username or Link">
+
+    <select id="reason">
+      <option>Spam</option>
+      <option>Harassment</option>
+      <option>Fake Account</option>
+      <option>Impersonation</option>
+      <option>Other</option>
+    </select>
+
+    <textarea id="desc" placeholder="Describe the issue"></textarea>
+
+    <input type="file" id="screenshot">
+
+    <input id="email" placeholder="Your Email (optional)">
+
+    <button onclick="submitReport()">Submit Report</button>
+  </div>
+
+  <div class="success" id="successBox">
+    ✅ Report saved!
+
+    <div class="copy-box" id="reportText"></div>
+
+    <button onclick="copyText()">Copy Report</button>
+    <button onclick="goToInstagram()">Report on Instagram</button>
+  </div>
+
+  <div class="card">
+    <h3>Disclaimer</h3>
+    <p>This website does not take action against any account. It only helps you prepare a report for Instagram.</p>
+  </div>
+</div>
+
+<script>
+function submitReport() {
+  let username = document.getElementById("username").value;
+  let reason = document.getElementById("reason").value;
+  let desc = document.getElementById("desc").value;
+  let email = document.getElementById("email").value;
+
+  let report = `
+Username: ${username}
+Reason: ${reason}
+Description: ${desc}
+Email: ${email}
+  `;
+
+  localStorage.setItem("report", report);
+
+  document.getElementById("reportText").innerText = report;
+  document.getElementById("successBox").style.display = "block";
+}
+
+function copyText() {
+  let text = document.getElementById("reportText").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Copied!");
+}
+
+function goToInstagram() {
+  window.open("https://help.instagram.com/", "_blank");
+}
+</script>
+
+</body>
+</html>
